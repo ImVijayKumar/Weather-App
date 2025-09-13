@@ -1,5 +1,5 @@
 import {describe, it, expect} from "vitest";
-import {getCities, getSuggestionForCity, isCityExists } from "./city";
+import {getCities, isCityExists, getCityByLocation } from "./city";
 
 describe("city api", () => {
     it("should check if city exists", async () => {
@@ -10,13 +10,11 @@ describe("city api", () => {
         expect(isValidCity).toBe(false);
     });
 
-    it("returns suggestion cities for hamburg", () => {
-        const cityInput = 'Hambu';
+    it('should return city by long and lat', async () => {
+        const location = { latitude: 53.53, longitude: 9.99 };
+        const city = await getCityByLocation(location);
 
-        const suggestions = getSuggestionForCity(cityInput);
-
-        expect(suggestions).toContain("Hamburg");
-        expect(suggestions.filter(city => city === "Hamburg").length).toBe(1);
+        expect(city).toBe('Wilhelmsburg');
     });
 
     it("returns cities names in array", async () => {

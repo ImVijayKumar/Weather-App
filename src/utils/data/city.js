@@ -4,13 +4,25 @@ export const getCities = () => {
     return [...new Set(cities.map(city => city.name))];
 }
 
-export const getSuggestionForCity = (cityName) => {
-    // https://stackoverflow.com/questions/1960473/get-all-unique-values-in-a-javascript-array-remove-duplicates
-    const cities = getCities().filter(city => city.startsWith(cityName));
-
-    return [...new Set(cities)];
-}
-
 export const isCityExists = (cityName) => {
     return getCities().includes(cityName);
+}
+
+export const getCityByLocation = async (location) => {
+    for (const city of cities) {
+        const cityLocation = { latitude: city.lat, longitude: city.lng };
+
+        if (isLocationClose(cityLocation, location)) {
+            return city.name;
+        }
+    }
+
+    return null;
+}
+
+export const isLocationClose = (loc1, loc2, threshold = 0.05) => {
+    const latDiff = Math.abs(loc1.latitude - loc2.latitude);
+    const lngDiff = Math.abs(loc1.longitude - loc2.longitude);
+
+    return latDiff <= threshold && lngDiff <= threshold;
 }
