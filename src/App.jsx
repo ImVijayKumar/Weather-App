@@ -1,13 +1,26 @@
 import Search from "./components/Search.jsx";
 import WeatherCard from "./components/WeatherCard.jsx";
 import {motion} from "framer-motion";
-import {useState} from "react";
-import {isCityExists} from "./utils/data/city.js";
+import { useEffect, useState } from 'react';
+import { getCityByLocation, isCityExists } from './utils/data/city.js';
 import {fetchWeather} from "./api/weather.js";
+import { getCurrentLocation } from './utils/geolocation.js';
 
 const WeatherApp = () => {
     const [input, setInput] = useState({});
     const [weather, setWeather] = useState(null);
+
+    useEffect(() => {
+        getCurrentLocation()
+            .then(location => {
+                getCityByLocation(location).then(city => {
+                    if (city) onChange(city);
+                });
+            })
+            .catch(error => {
+                console.info(error);
+            });
+    }, []);
 
     const onChange = async (cityName) => {
         setInput(cityName);
